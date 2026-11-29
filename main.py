@@ -4,6 +4,7 @@ from functions import add_product
 from functions import inventory_overview
 from functions import sell_product
 from functions import product_search
+from functions import business_report
 
 # Pre glavnog menija, potrebno je ispisati upozorenje na nizak lager ukoliko je nizak, pa tek onda ispisati glavni meni
 # Ukoliko nema niskog lagera, upozorenje se nece ispisivati i aplikacija ce odmah prikazati gavni meni
@@ -30,6 +31,9 @@ elif option == "3":
 
 elif option == "4":
     product_search()
+
+elif option == "5":
+    business_report()
 
 print("\n")
 

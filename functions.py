@@ -79,6 +79,9 @@ def sell_product():
 
             with open("products.json", "w") as file:
                 json.dump(products, file, indent=4, ensure_ascii=False)
+                total_price = product["prodajna_cena"] * sold_quantity
+
+                save_sale(product_id, product["naziv"], sold_quantity, total_price)
 
             print("\nSale completed successfully!")
             print(f"Product: {product['naziv']}")
@@ -90,6 +93,11 @@ def sell_product():
 
     print("Error: Product not found.")
 
+# Function for Saving Sales
+def save_sale(product_id, product_name, quantity, total_price):
+
+    with open("sales.txt", "a") as file:
+        file.write(f"{product_id} | {product_name} | {quantity} | {total_price}\n")
 
 #Funkcija za Product Search
 def product_search():
@@ -134,3 +142,68 @@ def product_search():
                        f"{price:>10}" )
 
     else: print("No products found.")
+
+# Function for Business Report
+def business_report():
+
+    with open("products.json", "r") as file:
+        products = json.load(file)
+
+    total_products = len(products)
+
+    total_items = sum(product["kolicina"] for product in products)
+
+    inventory_value = sum(
+        product["nabavna_cena"] * product["kolicina"]
+        for product in products
+    )
+
+    low_stock = 0
+
+    for product in products:
+        if product["kolicina"] <= product["minimalna_kolicina"]:
+            low_stock += 1
+
+    total_sales = 0
+    sold_products = {}
+
+    try:
+        with open("sales.txt", "r") as file:
+            for line in file:
+
+                product_id, product_name, quantity, total_price = line.strip().split(" | ")
+
+                quantity = int(quantity)
+                total_price = float(total_price)
+
+                total_sales += total_price
+
+                if product_name in sold_products:
+                    sold_products[product_name] += quantity
+                else:
+                    sold_products[product_name] = quantity
+
+    except FileNotFoundError:
+        pass
+
+    if sold_products:
+        best_seller = max(sold_products, key=sold_products.get)
+    else:
+        best_seller = "No sales recorded"
+
+    print("\n========== BUSINESS REPORT ==========")
+
+    print(f"\nTotal number of products: {total_products}")
+    print(f"Total items in stock: {total_items}")
+
+    print("\nInventory value:")
+    print(f"{inventory_value:,.0f} RSD".replace(",", "."))
+
+    print("\nTotal sales:")
+    print(f"{total_sales:,.0f} RSD".replace(",", "."))
+
+    print("\nBest-selling product:")
+    print(best_seller)
+
+    print("\nProducts with low stock:")
+    print(low_stock)
