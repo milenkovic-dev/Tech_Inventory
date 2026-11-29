@@ -207,3 +207,27 @@ def business_report():
 
     print("\nProducts with low stock:")
     print(low_stock)
+
+
+def low_stock_warning():
+
+    with open("products.json", "r") as file:
+        products = json.load(file)
+
+    low_stock_products = []
+
+    for product in products:
+        if product["kolicina"] <= product["minimalna_kolicina"]:
+            low_stock_products.append(product)
+
+    if low_stock_products:
+        print("\n========== LOW STOCK WARNING ==========")
+        print("\nProducts that need restocking:\n")
+
+        for product in low_stock_products:
+            print(product["naziv"])
+            print(f"Current stock: {product['kolicina']}")
+            print(f"Minimum stock: {product['minimalna_kolicina']}")
+            print()
+
+        print("=======================================")

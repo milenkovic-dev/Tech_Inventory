@@ -5,9 +5,11 @@ from functions import inventory_overview
 from functions import sell_product
 from functions import product_search
 from functions import business_report
+from functions import low_stock_warning
 
-# Pre glavnog menija, potrebno je ispisati upozorenje na nizak lager ukoliko je nizak, pa tek onda ispisati glavni meni
-# Ukoliko nema niskog lagera, upozorenje se nece ispisivati i aplikacija ce odmah prikazati gavni meni
+#Upozorenje na nizak lager koje se pokrece pre glavnog menija
+low_stock_warning()
+
 print("============ TECH INVENTORY APP ==============")
 print("Options:")
 print("Inventory Overview    -> press 1")
@@ -34,21 +36,4 @@ elif option == "4":
 
 elif option == "5":
     business_report()
-
 print("\n")
-
-# Svaka prodaja mora da se upise u poseban sales.txt dokument!!!
-
-
-# Ovo je BUSINESS REPORT koji mora da se prikaze ako korisnik odabere opciju 5
-# print("============ BUSINESS REPORT ================ ")
-# print(f"Total Number of Products: ")
-# print(f"Total Items in Stock: ")
-# print("\n")
-# print(f"Total Inventory Value: RSD")
-# print("\n")
-# print(f"Total Sales: RSD")
-# print("\n")
-# print(f"Best-Selling Product: \n ")
-# print("\n")
-# print("Products with Low Stock: \n")
