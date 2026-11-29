@@ -3,7 +3,6 @@ import json
 with open('products.json') as file:
     products = json.load(file)
 
-# Function for Adding Product to Inventory
 def add_product():
     with open("products.json", "r") as file:
         products = json.load(file)
@@ -37,8 +36,6 @@ def add_product():
 
     print(f"Proizvod '{name}' uspesno je dodat. ID: {new_id}")
 
-
-# Function for Inventory Overview
 def inventory_overview():
     with open("products.json", "r") as file:
         products = json.load(file)
@@ -53,8 +50,6 @@ def inventory_overview():
             f"{cena:>10}"
         )
 
-
-# Function for Selling Products
 def sell_product():
     with open("products.json", "r") as file:
         products = json.load(file)
@@ -93,13 +88,11 @@ def sell_product():
 
     print("Error: Product not found.")
 
-# Function for Saving Sales
 def save_sale(product_id, product_name, quantity, total_price):
 
     with open("sales.txt", "a") as file:
         file.write(f"{product_id} | {product_name} | {quantity} | {total_price}\n")
 
-#Funkcija za Product Search
 def product_search():
     with open("products.json", "r") as file:
         products = json.load(file)
@@ -127,7 +120,6 @@ def product_search():
                 elif search.isdigit() and product["id"] == int(search):
                     results.append(product)
 
-
     if results:
             print("\nSearch results:")
             print(f"{'ID':<8}{'PROIZVOD':<32}{'KOL.':<10}{'CENA':>10}")
@@ -143,7 +135,6 @@ def product_search():
 
     else: print("No products found.")
 
-# Function for Business Report
 def business_report():
 
     with open("products.json", "r") as file:
@@ -208,7 +199,6 @@ def business_report():
     print("\nProducts with low stock:")
     print(low_stock)
 
-
 def low_stock_warning():
 
     with open("products.json", "r") as file:
@@ -229,5 +219,4 @@ def low_stock_warning():
             print(f"Current stock: {product['kolicina']}")
             print(f"Minimum stock: {product['minimalna_kolicina']}")
             print()
-
         print("=======================================")
