@@ -32,7 +32,7 @@ def add_product():
     products.append(new_product)
 
     with open("products.json", "w") as file:
-        json.dump(products, file, indent=4, ensure_ascii=False)
+        json.dump(products, file, indent=4)
 
     print(f"Proizvod '{name}' uspesno je dodat. ID: {new_id}")
 
@@ -73,7 +73,7 @@ def sell_product():
             product["kolicina"] -= sold_quantity
 
             with open("products.json", "w") as file:
-                json.dump(products, file, indent=4, ensure_ascii=False)
+                json.dump(products, file, indent=4)
                 total_price = product["prodajna_cena"] * sold_quantity
 
                 save_sale(product_id, product["naziv"], sold_quantity, total_price)
